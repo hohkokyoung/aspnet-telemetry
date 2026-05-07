@@ -1,0 +1,19 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.csproj.user
+
+# Docker volumes / generated data
+docker/grafana/grafana.db
+docker/loki/data/
+docker/tempo/data/
+
+# Environment
+.env
+.env.local
+
+# Build output
+publish/

@@ -1,0 +1,25 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: local
+    env: dev
+
+scrape_configs:
+  # Scrape the OTel Collector's Prometheus exporter
+  - job_name: otel-collector
+    static_configs:
+      - targets: [otel-collector:8889]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+
+  # Scrape the app's built-in /metrics endpoint directly
+  # (dual-write: also sent via OTLP → collector)
+  - job_name: demo-api
+    static_configs:
+      - targets: [demo-api:8080]
+    metrics_path: /metrics
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
